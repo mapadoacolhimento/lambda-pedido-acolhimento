@@ -22,6 +22,7 @@ type ZendeskTicketParams = {
   volunteer: Volunteer;
   msr: Pick<SupportRequest, "zendeskTicketId" | "supportType"> & {
     name: ZendeskUser["name"];
+    email: ZendeskUser["email"];
     zendeskUserId: ZendeskUser["id"];
   };
 };
@@ -34,6 +35,8 @@ async function createVolunteerZendeskTicket({
   const volunteerSupportTypeInfo =
     VOLUNTEER_SUPPORT_TYPE_DICIO[msr.supportType];
 
+  const emailSuffix = msr.email ? ` (${msr.email})` : "";
+
   const ticket = {
     external_id: msr.zendeskUserId,
     requester_id: volunteer.zendeskUserId!,
@@ -42,7 +45,7 @@ async function createVolunteerZendeskTicket({
     status: "pending",
     subject: `[${
       volunteerSupportTypeInfo.occupation
-    }] ${volunteer.firstName.toString()} acolhe ${msr.name}`,
+    }] ${volunteer.firstName.toString()} acolhe ${msr.name}${emailSuffix}`,
     organization_id: volunteerSupportTypeInfo.organizationId,
     comment: {
       body: `Voluntária recebeu um pedido de acolhimento de ${msr.name}`,
@@ -183,6 +186,7 @@ export default async function createAndUpdateZendeskMatchTickets(
     volunteer,
     msr: {
       name: msr.name,
+      email: msr.email,
       zendeskUserId: msr.id,
       zendeskTicketId: supportRequest.zendeskTicketId,
       supportType: supportRequest.supportType,
