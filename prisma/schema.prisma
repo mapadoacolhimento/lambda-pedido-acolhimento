@@ -1743,6 +1743,7 @@ enum DiscoveryChannel {
   msr_referral            @map("Indicação de mulher acolhida")
   event_or_course         @map("Evento, palestra ou curso")
   university_or_school    @map("Universidade ou escola")
+  multiplier_referral     @map("Indicação de uma multiplicadora")
   other                   @map("Outro")
 
   @@map("discovery_channel")
